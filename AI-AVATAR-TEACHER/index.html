@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>AI Avatar Teacher</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="chat-container">
+    <h1>AI Avatar - Class 6 Teacher</h1>
+    <div id="chat-box"></div>
+    <input type="text" id="question" placeholder="Ask a question..." />
+    <button onclick="askAI()">Ask</button>
+  </div>
+
+  <script>
+    async function askAI() {
+      const question = document.getElementById("question").value;
+      const chatBox = document.getElementById("chat-box");
+
+      chatBox.innerHTML += `<div class="user">👦 You: ${question}</div>`;
+      document.getElementById("question").value = "";
+
+      const response = await fetch("/ask", {
+        method: "POST",
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({question})
+      });
+
+      const data = await response.json();
+      chatBox.innerHTML += `<div class="bot">🤖 AI: ${data.answer}</div>`;
+      chatBox.scrollTop = chatBox.scrollHeight;
+    }
+  </script>
+</body>
+</html>
